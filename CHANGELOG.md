@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - Freedompro cloud integration: lights (on/off, brightness, hue, saturation), plugs and switches, shutters and sensors (temperature, humidity, light level, motion, presence, door/window, smoke), discovered from the account API key.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, weather driver and demo widget of the template.
 
-[Unreleased]: https://github.com/gboulvin/gladys-freedompro/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-freedompro/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-freedompro/releases/tag/v1.1.0
