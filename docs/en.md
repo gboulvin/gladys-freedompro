@@ -10,11 +10,17 @@ Freedompro home automation accessories via the cloud: lights, plugs, shutters, s
 
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Open the **Configuration** tab, paste the **API key** of your Freedompro account (found in the Freedompro mobile app) and save. Use **Test the connection** to check the key. The optional **Refresh interval** sets how often states are read (60 s minimum). The integration works through the Freedompro cloud: it needs an internet connection and has no local mode.
 
 ## Usage
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+In the **Discovery** tab, add the accessories of your account. Supported accessories: lights (on/off, brightness, hue, saturation), plugs and switches, shutters (position), and sensors (temperature, humidity, light level, motion, presence, door/window contact, smoke). Other accessory types are ignored. Sensor states are read by polling the cloud, so a change can take up to the refresh interval to show up.
+
+## Scenes and dashboards
+
+- **Triggers**: _Motion detected_, _Smoke detected_, _Door or window changed_ (with the new state), each filterable by sensor.
+- **Actions**: _Refresh accessories_ (returns how many were updated) and _Set shutter position_ (0 to 100).
+- **Widget** _Freedompro status_: cloud connection, accessory count and a refresh button.
 
 ## Help
 

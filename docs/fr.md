@@ -1,6 +1,6 @@
 # Freedompro
 
-Intégration Freedompro pour Gladys Assistant.
+Accessoires domotiques Freedompro via le cloud : lampes, prises, volets, capteurs
 
 ## Installation
 
@@ -10,11 +10,17 @@ Intégration Freedompro pour Gladys Assistant.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+Ouvrez l'onglet **Configuration**, collez la **clé d'API** de votre compte Freedompro (disponible dans l'application mobile Freedompro) et enregistrez. **Tester la connexion** vérifie la clé. L'**intervalle de rafraîchissement** (facultatif) règle la fréquence de lecture des états (60 s minimum). L'intégration passe par le cloud Freedompro : elle exige une connexion internet et n'a pas de mode local.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Dans l'onglet **Découverte**, ajoutez les accessoires de votre compte. Accessoires pris en charge : lampes (marche/arrêt, luminosité, teinte, saturation), prises et interrupteurs, volets (position) et capteurs (température, humidité, luminosité, mouvement, présence, ouverture porte/fenêtre, fumée). Les autres types d'accessoires sont ignorés. Les états des capteurs sont lus par interrogation du cloud : un changement peut mettre jusqu'à l'intervalle de rafraîchissement à apparaître.
+
+## Scènes et tableaux de bord
+
+- **Déclencheurs** : _Mouvement détecté_, _Fumée détectée_, _Porte ou fenêtre modifiée_ (avec le nouvel état), filtrables par capteur.
+- **Actions** : _Rafraîchir les accessoires_ (renvoie le nombre mis à jour) et _Régler la position d'un volet_ (0 à 100).
+- **Widget** _État de Freedompro_ : connexion au cloud, nombre d'accessoires et bouton de rafraîchissement.
 
 ## Aide
 
