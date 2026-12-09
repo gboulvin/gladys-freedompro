@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a4a"/>
+      <stop offset="1" stop-color="#1f6feb"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- cloud -->
+  <g fill="#ffffff" opacity="0.95">
+    <circle cx="300" cy="175" r="58"/>
+    <circle cx="372" cy="150" r="72"/>
+    <circle cx="450" cy="180" r="55"/>
+    <rect x="240" y="170" width="270" height="65" rx="32"/>
+  </g>
+  <!-- links from the cloud to the accessories -->
+  <g stroke="#ffd166" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M330 240 L220 330"/>
+    <path d="M375 240 L375 330"/>
+    <path d="M420 240 L530 330"/>
+  </g>
+  <!-- bulb -->
+  <g transform="translate(220 365)">
+    <circle r="38" fill="#ffd166"/>
+    <rect x="-16" y="34" width="32" height="14" rx="4" fill="#e8eef7"/>
+  </g>
+  <!-- plug -->
+  <g transform="translate(375 365)">
+    <rect x="-34" y="-34" width="68" height="68" rx="16" fill="#e8eef7"/>
+    <rect x="-16" y="-16" width="8" height="18" rx="3" fill="#0f2a4a"/>
+    <rect x="8" y="-16" width="8" height="18" rx="3" fill="#0f2a4a"/>
+  </g>
+  <!-- shutter -->
+  <g transform="translate(530 365)" fill="#e8eef7">
+    <rect x="-38" y="-36" width="76" height="14" rx="4"/>
+    <rect x="-38" y="-16" width="76" height="14" rx="4"/>
+    <rect x="-38" y="4" width="76" height="14" rx="4"/>
+    <rect x="-38" y="24" width="76" height="14" rx="4"/>
+  </g>
+  <text x="400" y="495" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Freedompro</text>
+</svg>

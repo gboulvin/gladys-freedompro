@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Freedompro integration, created from the Gladys JavaScript template.
+- Freedompro cloud integration: lights (on/off, brightness, hue, saturation), plugs and switches, shutters and sensors (temperature, humidity, light level, motion, presence, door/window, smoke), discovered from the account API key.
+- Scene triggers `motion_detected`, `smoke_detected` and `opening_changed`, scene actions `refresh_accessories` and `set_shutter_position`, and the `accessories_status` dashboard widget.
+- `test_connection` button in the Configuration screen.
+- Documentation and manifest texts in English, French, German and Spanish; cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The demo devices, weather driver and demo widget of the template.
 
 [Unreleased]: https://github.com/gboulvin/gladys-freedompro/commits/main

@@ -4,176 +4,331 @@
   "name": "Freedompro",
   "description": {
     "en": "Freedompro home automation accessories via the cloud: lights, plugs, shutters, sensors",
-    "fr": "Intégration Freedompro pour Gladys Assistant.",
-    "de": "Freedompro-Integration für Gladys Assistant.",
-    "es": "Integración de Freedompro para Gladys Assistant."
+    "fr": "Accessoires domotiques Freedompro via le cloud : lampes, prises, volets, capteurs",
+    "de": "Freedompro-Hausautomation über die Cloud: Lampen, Steckdosen, Rollläden, Sensoren",
+    "es": "Accesorios domóticos Freedompro vía la nube: luces, enchufes, persianas, sensores"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-freedompro:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-freedompro/main/cover.png",
   "categories": ["protocols"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Paste the API key of your Freedompro account, then save: your accessories are found automatically.",
+        "fr": "Collez la clé d'API de votre compte Freedompro, puis enregistrez : vos accessoires sont trouvés automatiquement.",
+        "de": "Fügen Sie den API-Schlüssel Ihres Freedompro-Kontos ein und speichern Sie: Ihr Zubehör wird automatisch gefunden.",
+        "es": "Pegue la clave API de su cuenta Freedompro y guarde: sus accesorios se encuentran automáticamente."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://home-assistant.io/integrations/freedompro/",
+          "label": {
+            "en": "How to get the API key",
+            "fr": "Obtenir la clé d'API",
+            "de": "API-Schlüssel erhalten",
+            "es": "Obtener la clave API"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "api_key",
+      "type": "secret",
+      "label": {
+        "en": "API key",
+        "fr": "Clé d'API",
+        "de": "API-Schlüssel",
+        "es": "Clave API"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Freedompro API key, found in the Freedompro mobile app.",
+        "fr": "Clé d'API Freedompro, disponible dans l'application mobile Freedompro.",
+        "de": "Freedompro-API-Schlüssel, in der Freedompro-App zu finden.",
+        "es": "Clave API de Freedompro, disponible en la aplicación móvil de Freedompro."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
       "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "placeholder": {
+        "en": "Paste your API key",
+        "fr": "Collez votre clé d'API",
+        "de": "API-Schlüssel einfügen",
+        "es": "Pegue su clave API"
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often accessory states are read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de l'état des accessoires, en secondes (une minute minimum).",
+        "de": "Wie oft der Zustand des Zubehörs gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del estado de los accesorios, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 60,
       "min": 60,
       "max": 3600
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
       "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "label": {
+        "en": "Motion detected",
+        "fr": "Mouvement détecté",
+        "de": "Bewegung erkannt",
+        "es": "Movimiento detectado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A Freedompro motion or presence sensor detected someone.",
+        "fr": "Un détecteur de mouvement ou de présence Freedompro a détecté quelqu'un.",
+        "de": "Ein Freedompro-Bewegungs- oder Anwesenheitssensor hat jemanden erkannt.",
+        "es": "Un sensor de movimiento o presencia Freedompro ha detectado a alguien."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "smoke_detected",
+      "label": {
+        "en": "Smoke detected",
+        "fr": "Fumée détectée",
+        "de": "Rauch erkannt",
+        "es": "Humo detectado"
+      },
+      "description": {
+        "en": "A Freedompro smoke sensor raised an alarm.",
+        "fr": "Un détecteur de fumée Freedompro a déclenché une alarme.",
+        "de": "Ein Freedompro-Rauchmelder hat Alarm ausgelöst.",
+        "es": "Un detector de humo Freedompro ha activado una alarma."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
+        }
+      ]
+    },
+    {
+      "key": "opening_changed",
+      "label": {
+        "en": "Door or window changed",
+        "fr": "Porte ou fenêtre modifiée",
+        "de": "Tür oder Fenster geändert",
+        "es": "Puerta o ventana modificada"
+      },
+      "description": {
+        "en": "A Freedompro contact sensor opened or closed.",
+        "fr": "Un capteur d'ouverture Freedompro s'est ouvert ou fermé.",
+        "de": "Ein Freedompro-Kontaktsensor wurde geöffnet oder geschlossen.",
+        "es": "Un sensor de apertura Freedompro se abrió o se cerró."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Sensor",
+            "fr": "Capteur",
+            "de": "Sensor",
+            "es": "Sensor"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "open",
+              "label": {
+                "en": "Open",
+                "fr": "Ouvert",
+                "de": "Offen",
+                "es": "Abierto"
+              }
+            },
+            {
+              "value": "closed",
+              "label": {
+                "en": "Closed",
+                "fr": "Fermé",
+                "de": "Geschlossen",
+                "es": "Cerrado"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_accessories",
+      "label": {
+        "en": "Refresh accessories",
+        "fr": "Rafraîchir les accessoires",
+        "de": "Zubehör aktualisieren",
+        "es": "Actualizar accesorios"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read every accessory state from the Freedompro cloud now.",
+        "fr": "Lit maintenant l'état de tous les accessoires depuis le cloud Freedompro.",
+        "de": "Liest jetzt den Zustand aller Zubehörteile aus der Freedompro-Cloud.",
+        "es": "Lee ahora el estado de todos los accesorios desde la nube de Freedompro."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "updated",
+          "type": "number",
+          "label": {
+            "en": "Accessories updated",
+            "fr": "Accessoires mis à jour",
+            "de": "Zubehör aktualisiert",
+            "es": "Accesorios actualizados"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_shutter_position",
+      "label": {
+        "en": "Set shutter position",
+        "fr": "Régler la position d'un volet",
+        "de": "Rollladenposition setzen",
+        "es": "Ajustar posición de persiana"
+      },
+      "description": {
+        "en": "Move a Freedompro shutter to a position from 0 to 100.",
+        "fr": "Déplace un volet Freedompro à une position de 0 à 100.",
+        "de": "Fährt einen Freedompro-Rollladen auf eine Position von 0 bis 100.",
+        "es": "Mueve una persiana Freedompro a una posición de 0 a 100."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Shutter",
+            "fr": "Volet",
+            "de": "Rollladen",
+            "es": "Persiana"
+          },
           "required": true
+        },
+        {
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Position (%)",
+            "fr": "Position (%)",
+            "de": "Position (%)",
+            "es": "Posición (%)"
+          },
+          "required": true,
+          "default": 100,
+          "min": 0,
+          "max": 100
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "position",
+          "type": "number",
+          "label": {
+            "en": "Position set",
+            "fr": "Position appliquée",
+            "de": "Gesetzte Position",
+            "es": "Posición aplicada"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "accessories_status",
+      "label": {
+        "en": "Freedompro status",
+        "fr": "État de Freedompro",
+        "de": "Freedompro-Status",
+        "es": "Estado de Freedompro"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Cloud connection, accessory count and a refresh button.",
+        "fr": "Connexion au cloud, nombre d'accessoires et bouton de rafraîchissement.",
+        "de": "Cloud-Verbindung, Zubehöranzahl und Aktualisierungsschaltfläche.",
+        "es": "Conexión a la nube, número de accesorios y botón de actualización."
+      },
+      "icon": "cloud",
+      "action_timeout_seconds": 30
     }
   ]
 }
